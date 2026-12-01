@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: black;
+    color: #333;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    color: #fff;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color:#e91490;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), center/cover no-repeat;
+    background-color: black;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 1rem;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.search-box {
+    display: flex;
+    max-width: 550px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 6px;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    border-radius: 50px 0 0 50px;
+    color: #333;
+}
+
+.search-box button {
+    border: none;
+    background-color: #ff169c;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #ff169c;
+}
+
+.search-form button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    background-color: #ff169c;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-form button:hover {
+    background-color: #e91490;
+}
+
+
+.destinos {
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.destinos h2 {
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 1rem 0 0.5rem 0;
+}
+
+.card p {
+    padding: 0 1rem 1rem 1rem;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.card .btn {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #ff169c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.card .btn:hover {
+    background-color: #e91490;
+}
+
+/* --- ESTILOS PARA O CARROSSEL DE ACOMODAÇÕES --- */
+
+.acomodacao {
+    padding: 40px 20px;
+    background-color: black; /* Opcional: para destacar a seção */
+    text-align: center;
+}
+
+.acomodacao h3 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #fff;
+    text-align: left;
+}
+
+/* Transforma o container em um trilho horizontal com rolagem suave */
+.residencia-container {
+    display: flex;
+    gap: 20px; /* Espaço entre os cards */
+    overflow-x: auto; /* Permite rolar horizontalmente */
+    scroll-snap-type: x mandatory; /* Faz o card "encaixar" perfeitamente ao rolar */
+    scroll-behavior: smooth; /* Rolagem suave */
+    padding: 20px 10px;
+    -webkit-overflow-scrolling: touch; /* Suavidade em dispositivos móveis */
+}
+
+/* Esconde a barra de rolagem para ficar com visual de aplicativo/carrossel */
+.residencia-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.residencia-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.residencia-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Define o tamanho fixo de cada card para que fiquem alinhados no carrossel */
+.residencia {
+    flex: 0 0 300px; /* Largura fixa de 300px para cada card de acomodação */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    scroll-snap-align: start; /* Alinha o card no início do container ao rolar */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.residencia:hover {
+    transform: translateY(-5px);
+}
+
+.residencia img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.residencia h2 {
+    font-size: 1.2rem;
+    margin: 15px;
+}
+
+.residencia .btn {
+    display: inline-block;
+    margin: 0 15px 15px 15px;
+    padding: 8px 12px;
+    background-color: #ff169c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.residencia .btn:hover {
+    background-color: #e91490;
+}
+
+.residencia p {
+    text-align: center;
+    margin: 15px;
+}
+
+.residencia h2 {
+    text-align: center;
+}
+/* Footer */
+footer {
+    background-color: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
